@@ -28,3 +28,12 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+
+- Case data is read publicly through server functions in `src/lib/cases.functions.ts` (published rows only); the owner area under `src/routes/_authenticated/` writes with the browser client and relies on RLS (`has_role(..., 'admin')`). Why: one enforcement point for who may change cases.
+- Owner access comes from `public.admin_emails` + the signup trigger that fills `public.user_roles`; never hardcode an owner check in app code. Why: adding public accounts later must not grant edit rights.
+- Interview rules (question count, order, when a score is allowed) live in `src/lib/practice.ts` and are enforced on the server by restricting the model's allowed `kind`; change the rule there and in `src/test/practice.test.ts`, not in prompts alone. Why: prompts alone do not guarantee the flow.
+- All AI calls go through `@lovable.dev/ai-gateway` in `*.server.ts` / `src/routes/api/`, loading the case text from the database by id, never from the client. Why: the AI must only see the stored case.
+- Chats keep no history beyond the page session. Why: owner's choice; no public accounts in version 1.
+- AI Elements `message.tsx` has the Streamdown math/mermaid/code/cjk plugins removed. Why: keeps the server bundle small.
