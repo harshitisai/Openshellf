@@ -1,4 +1,5 @@
 import { useRef, useState } from "react";
+import { useHydrated } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
 import { RotateCcw } from "lucide-react";
 import { ShelfMark } from "@/components/brand";
@@ -32,6 +33,7 @@ const newId = () => `p${(nextId += 1)}`;
 
 export function PracticeChat({ caseId, caseTitle }: { caseId: string; caseTitle: string }) {
   const askInterviewer = useServerFn(practiceTurn);
+  const hydrated = useHydrated();
   const [turns, setTurns] = useState<ChatTurn[]>([]);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -110,7 +112,7 @@ export function PracticeChat({ caseId, caseTitle }: { caseId: string; caseTitle:
             then scores you out of 100.
           </p>
         </div>
-        <Button size="lg" onClick={() => void request([])}>
+        <Button size="lg" disabled={!hydrated} onClick={() => void request([])}>
           Start practice
         </Button>
       </div>
