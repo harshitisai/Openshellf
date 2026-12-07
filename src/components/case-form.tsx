@@ -16,6 +16,7 @@ import {
 import { Switch } from "@/components/ui/switch";
 import { Textarea } from "@/components/ui/textarea";
 import { supabase } from "@/integrations/supabase/client";
+import { parseCaseText } from "@/lib/case-import";
 import { DIFFICULTIES, slugify, type CaseStudy } from "@/lib/cases";
 
 type Pair = { a: string; b: string };
@@ -45,6 +46,23 @@ export function CaseForm({ existing }: { existing: CaseStudy | null }) {
     toPairs(existing?.sourceLinks ?? [], (n) => ({ a: n.label, b: n.url })),
   );
   const [learnings, setLearnings] = useState((existing?.keyLearnings ?? []).join("\n"));
+
+  const [importText, setImportText] = useState("");
+
+  function fillFromImport() {
+    const parsed = parseCaseText(importText);
+    setTitle(parsed.title);
+    setCompany(parsed.company);
+    setIndustry(parsed.industry);
+    setDifficulty(parsed.difficulty);
+    setBackground(parsed.background);
+    setProblem(parsed.problem);
+    setNumbers(parsed.keyNumbers.map((n) => ({ a: n.label, b: n.value })));
+    setCompetitors(parsed.competitors.map((n) => ({ a: n.name, b: n.note })));
+    setSources(parsed.sourceLinks.map((n) => ({ a: n.label, b: n.url })));
+    setLearnings(parsed.keyLearnings.join("\n"));
+    toast.success("Form filled. Review it below, then save.");
+  }
 
   const invalidate = async () => {
     await Promise.all([
@@ -129,6 +147,36 @@ export function CaseForm({ existing }: { existing: CaseStudy | null }) {
         </h1>
       </div>
 
+      {!existing && (
+        <section className="rounded-xl border border-dashed border-primary/40 bg-accent/40 p-4">
+          <Label htmlFor="bulk-import" className="text-base">
+            Bulk import
+          </Label>
+          <p className="mt-1 text-sm text-muted-foreground">
+            Paste a case with these headings, each on its own line: Company, Background, Problem,
+            Key numbers, Competitors, Key learnings, Sources. Nothing is saved until you press Add
+            case.
+          </p>
+          <Textarea
+            id="bulk-import"
+            rows={6}
+            className="mt-3 bg-card"
+            placeholder={"Company: Acme\nIndustry: Retail\nDifficulty: Medium\nBackground\n…\nProblem\n…\nKey numbers\nRevenue: ₹100 crore\nCompetitors\n…\nKey learnings\n…\nSources\n…"}
+            value={importText}
+            onChange={(e) => setImportText(e.target.value)}
+          />
+          <Button
+            type="button"
+            variant="secondary"
+            className="mt-3"
+            disabled={!importText.trim()}
+            onClick={fillFromImport}
+          >
+            Fill the form
+          </Button>
+        </section>
+      )}
+
       <div className="grid gap-4 sm:grid-cols-2">
         <Field label="Title" id="title" className="sm:col-span-2">
           <Input id="title" required maxLength={160} value={title} onChange={(e) => setTitle(e.target.value)} />
@@ -160,10 +208,10 @@ export function CaseForm({ existing }: { existing: CaseStudy | null }) {
         <Field label="One-line summary (shown on the card)" id="summary" className="sm:col-span-2">
           <Input id="summary" maxLength={240} value={summary} onChange={(e) => setSummary(e.target.value)} />
         </Field>
-        <Field label="Background" id="background" className="sm:col-span-2">
-          <Textarea id="background" rows={8} value={background} onChange={(e) => setBackground(e.target.value)} />
+        <Field label="Case text: background" id="background" className="sm:col-span-2">
+          <Textarea id="background" rows={12} value={background} onChange={(e) => setBackground(e.target.value)} />
         </Field>
-        <Field label="The problem" id="problem" className="sm:col-span-2">
+        <Field label="Case text: the problem to solve" id="problem" className="sm:col-span-2">
           <Textarea id="problem" rows={5} value={problem} onChange={(e) => setProblem(e.target.value)} />
         </Field>
       </div>
@@ -173,7 +221,7 @@ export function CaseForm({ existing }: { existing: CaseStudy | null }) {
       <PairList title="Sources" addLabel="Add source" aLabel="Name" bLabel="Link (optional)" pairs={sources} onChange={setSources} />
 
       <Field label="Key learnings (one per line)" id="learnings">
-        <Textarea id="learnings" rows={5} value={learnings} onChange={(e) => setLearnings(e.target.value)} />
+        <Textarea id="learnings" rows={8} value={learnings} onChange={(e) => setLearnings(e.target.value)} />
       </Field>
 
       <div className="flex flex-wrap items-center justify-between gap-3 border-t border-border pt-5">

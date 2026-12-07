@@ -37,3 +37,4 @@ use the editor.
 - All AI calls go through `@lovable.dev/ai-gateway` in `*.server.ts` / `src/routes/api/`, loading the case text from the database by id, never from the client. Why: the AI must only see the stored case.
 - Chats keep no history beyond the page session. Why: owner's choice; no public accounts in version 1.
 - AI Elements `message.tsx` has the Streamdown math/mermaid/code/cjk plugins removed. Why: keeps the server bundle small.
+- Bulk import parsing lives in `src/lib/case-import.ts` (pure, tested); it only fills the form, saving stays in the case form. Why: owner reviews before anything is stored.
