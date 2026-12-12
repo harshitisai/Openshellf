@@ -38,3 +38,6 @@ use the editor.
 - Chats keep no history beyond the page session. Why: owner's choice; no public accounts in version 1.
 - AI Elements `message.tsx` has the Streamdown math/mermaid/code/cjk plugins removed. Why: keeps the server bundle small.
 - Bulk import parsing lives in `src/lib/case-import.ts` (pure, tested); it only fills the form, saving stays in the case form. Why: owner reviews before anything is stored.
+- Company profiles mirror cases: one `public.companies` table, public reads via `src/lib/companies.functions.ts` (published rows only), owner writes with the browser client under RLS. Why: same single enforcement point as cases.
+- Company honesty rules (revenue needs a source link, only http(s) links rendered, name search and filters, case matching) live in `src/lib/companies.ts` with tests in `src/test/companies.test.ts`; empty fields render as "Not available yet", never a default value. Why: the owner forbids unverified company facts.
+- Company logos are stored as image links, not uploads. Why: public file storage is blocked in this workspace.

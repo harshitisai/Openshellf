@@ -3,7 +3,7 @@ import type { Database } from "@/integrations/supabase/types";
 import { toCaseStudy, type CaseStudy, type CaseSummary } from "./cases";
 
 // Public, read-only client: only published cases are visible through it.
-function publicClient() {
+export function publicClient() {
   const url = process.env["SUPABASE_URL"];
   const key = process.env["SUPABASE_PUBLISHABLE_KEY"];
   if (!url || !key) throw new Error("Backend is not configured");

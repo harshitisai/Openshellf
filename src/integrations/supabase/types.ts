@@ -88,6 +88,112 @@ export type Database = {
         }
         Relationships: []
       }
+      companies: {
+        Row: {
+          acquisitions: NonNullable<Json>
+          advantages: NonNullable<Json>
+          competitors: NonNullable<Json>
+          created_at: string
+          customers: string
+          founded_year: number | null
+          founders: NonNullable<Json>
+          funding_history: NonNullable<Json>
+          headquarters: string
+          id: string
+          industry: string
+          investors: NonNullable<Json>
+          is_published: boolean
+          last_researched_on: string | null
+          logo_url: string
+          milestones: NonNullable<Json>
+          name: string
+          opportunities: NonNullable<Json>
+          positioning: string
+          products: NonNullable<Json>
+          revenue_info: string
+          revenue_model: string
+          revenue_source_url: string
+          risks: NonNullable<Json>
+          slug: string
+          sources: NonNullable<Json>
+          stage: string | null
+          strengths: NonNullable<Json>
+          updated_at: string
+          weaknesses: NonNullable<Json>
+          website: string
+          what_it_does: string
+        }
+        ComputedFields: never
+        Insert: {
+          acquisitions?: NonNullable<Json>
+          advantages?: NonNullable<Json>
+          competitors?: NonNullable<Json>
+          created_at?: string
+          customers?: string
+          founded_year?: number | null
+          founders?: NonNullable<Json>
+          funding_history?: NonNullable<Json>
+          headquarters?: string
+          id?: string
+          industry?: string
+          investors?: NonNullable<Json>
+          is_published?: boolean
+          last_researched_on?: string | null
+          logo_url?: string
+          milestones?: NonNullable<Json>
+          name: string
+          opportunities?: NonNullable<Json>
+          positioning?: string
+          products?: NonNullable<Json>
+          revenue_info?: string
+          revenue_model?: string
+          revenue_source_url?: string
+          risks?: NonNullable<Json>
+          slug: string
+          sources?: NonNullable<Json>
+          stage?: string | null
+          strengths?: NonNullable<Json>
+          updated_at?: string
+          weaknesses?: NonNullable<Json>
+          website?: string
+          what_it_does?: string
+        }
+        Update: {
+          acquisitions?: NonNullable<Json>
+          advantages?: NonNullable<Json>
+          competitors?: NonNullable<Json>
+          created_at?: string
+          customers?: string
+          founded_year?: number | null
+          founders?: NonNullable<Json>
+          funding_history?: NonNullable<Json>
+          headquarters?: string
+          id?: string
+          industry?: string
+          investors?: NonNullable<Json>
+          is_published?: boolean
+          last_researched_on?: string | null
+          logo_url?: string
+          milestones?: NonNullable<Json>
+          name?: string
+          opportunities?: NonNullable<Json>
+          positioning?: string
+          products?: NonNullable<Json>
+          revenue_info?: string
+          revenue_model?: string
+          revenue_source_url?: string
+          risks?: NonNullable<Json>
+          slug?: string
+          sources?: NonNullable<Json>
+          stage?: string | null
+          strengths?: NonNullable<Json>
+          updated_at?: string
+          weaknesses?: NonNullable<Json>
+          website?: string
+          what_it_does?: string
+        }
+        Relationships: []
+      }
       user_roles: {
         Row: {
           id: string

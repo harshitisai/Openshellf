@@ -247,7 +247,7 @@ export function CaseForm({ existing }: { existing: CaseStudy | null }) {
   );
 }
 
-function Field({
+export function Field({
   label,
   id,
   className,
@@ -266,7 +266,7 @@ function Field({
   );
 }
 
-function PairList({
+export function PairList({
   title,
   addLabel,
   aLabel,

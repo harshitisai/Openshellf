@@ -30,7 +30,16 @@ export function SiteHeader({ children }: { children?: React.ReactNode }) {
           <ShelfMark className="size-7" />
           <span className="truncate font-display text-2xl leading-none text-foreground">OpenShelf</span>
         </Link>
-        <div className="flex shrink-0 items-center gap-2">{children}</div>
+        <div className="flex shrink-0 items-center gap-1 sm:gap-2">
+          <Link
+            to="/companies"
+            className="rounded-md px-2 py-1.5 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
+            activeProps={{ className: "text-foreground" }}
+          >
+            Companies
+          </Link>
+          {children}
+        </div>
       </div>
     </header>
   );
@@ -40,7 +49,10 @@ export function SiteFooter() {
   return (
     <footer className="border-t border-border">
       <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-2 px-4 py-6 text-sm text-muted-foreground sm:px-6">
-        <p>OpenShelf — practice business case studies.</p>
+        <p>OpenShelf — case practice and company research.</p>
+        <Link to="/companies" className="underline-offset-4 hover:text-foreground hover:underline">
+          Company directory
+        </Link>
         <Link to="/admin" className="underline-offset-4 hover:text-foreground hover:underline">
           Owner sign in
         </Link>

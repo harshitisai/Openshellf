@@ -50,7 +50,27 @@ function OwnerLayout() {
         {isPending ? (
           <p className="text-muted-foreground">Checking access…</p>
         ) : isOwner ? (
-          <Outlet />
+          <>
+            <nav aria-label="Owner sections" className="mb-6 flex gap-1 border-b border-border">
+              {(
+                [
+                  ["/admin", "Cases"],
+                  ["/admin/companies", "Companies"],
+                ] as const
+              ).map(([to, label]) => (
+                <Link
+                  key={to}
+                  to={to}
+                  activeOptions={{ exact: to === "/admin" }}
+                  className="-mb-px border-b-2 border-transparent px-3 py-2 text-sm font-medium text-muted-foreground hover:text-foreground"
+                  activeProps={{ className: "border-primary! text-foreground!" }}
+                >
+                  {label}
+                </Link>
+              ))}
+            </nav>
+            <Outlet />
+          </>
         ) : (
           <div className="mx-auto max-w-md rounded-xl border border-border bg-card p-6 text-center">
             <h1 className="font-display text-3xl text-foreground">Not the owner account</h1>
